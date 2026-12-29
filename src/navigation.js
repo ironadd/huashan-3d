@@ -27,7 +27,7 @@ export function navigation({ height, isSummit, walk, obstacles = [], walkwayHeig
     if (!isSummit && x * x + z * z < 2430 ** 2) y = Math.max(0, y);
     if (
       isSummit
-        ? Math.abs(x) < 200 && Math.abs(z) < 420
+        ? Math.abs(x) < 300 && Math.abs(z) < 950
         : Math.abs(x - 800) < 250 && Math.abs(z + 2200) < 180
     ) {
       for (const [x0, z0, x1, z1, top] of obstacles) {

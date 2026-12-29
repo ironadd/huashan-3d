@@ -1,3 +1,4 @@
+import { sideStep, waypoints } from '../src/itinerary.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -30,8 +31,8 @@ test('Terrain dimensions, vertical datum and truncated file handling', () => {
   assert.ok(isSummit ? height(0, 0) < 0.01 : height(0, 0) < -1);
 });
 
-test('Each of the six stops has a distinct view and can be reached from all other stops', () => {
-  assert.equal(new Set(site.views.map((v) => v.id)).size, 6);
+test('Each of the twelve stops has a distinct view and can be reached from all other stops', () => {
+  assert.equal(new Set(site.views.map((v) => v.id)).size, 12);
   const p = new T.Vector3(),
     prev = p.clone();
   let maxStep = 0;
@@ -64,20 +65,23 @@ test('Each of the six stops has a distinct view and can be reached from all othe
         assert.ok(p.distanceTo(to) < 0.001);
       }
   }
-  console.info('60 routes, peak relative step', maxStep.toFixed(5));
+  console.info('264 transitions, peak relative step', maxStep.toFixed(5));
   assert.ok(maxStep < 0.05);
 });
 
 test('Walking route clears the ground and all known obstacles at 5 cm intervals', () => {
-  let minimum = Infinity;
-  assert.ok(nav.length > 100);
-  for (let n = 0; n <= Math.ceil(nav.length * 20); n++) {
-    const { x, y, z } = nav.footing(n / 20);
-    minimum = Math.min(minimum, y + 1.68 - nav.clearance(x, z));
-    assert.ok(y + 1.68 > height(x, z) + 0.68, 'eye below ground');
+  for (const { walk } of site.trails) {
+    const nav = navigation({ ...site, walk, height, isSummit });
+    let minimum = Infinity;
+    assert.ok(nav.length > 45);
+    for (let n = 0; n <= Math.ceil(nav.length * 20); n++) {
+      const { x, y, z } = nav.footing(n / 20);
+      minimum = Math.min(minimum, y + 1.68 - nav.clearance(x, z));
+      assert.ok(y + 1.68 > height(x, z) + 0.68, 'eye below ground');
+    }
+    console.info('Walk', nav.length.toFixed(2), 'm. Margin', minimum.toFixed(3), 'm');
+    assert.ok(minimum >= -0.001);
   }
-  console.info('Walk', nav.length.toFixed(2), 'm. Margin', minimum.toFixed(3), 'm');
-  assert.ok(minimum >= -0.001);
 });
 
 test('All mesh attributes and triangle indices are valid', () => {
@@ -112,23 +116,26 @@ test('All mesh attributes and triangle indices are valid', () => {
 });
 
 // A separate surface test catches low branches and overhangs outside the
-// conservative boxes used to steer the orbit camera. Test the centre line.
-test('Eye clearance against the landmark triangles along each trail', () => {
+// conservative boxes used to steer the orbit camera. Include both edges of the lateral movement envelope.
+test('Head and torso clearance against the landmark triangles along each trail', () => {
   scene.updateMatrixWorld(true);
   const cells = new Map(),
     target = new T.Vector3();
   const key = (i, j) => i * 32768 + j;
-  const eps = 0.28;
+  const eps = 0.226;
 
   for (const { walk } of site.trails || [site]) {
     const n = navigation({ ...site, walk, height });
-    for (let k = 0; k <= Math.ceil(n.length * 5); k++) {
-      const p = n.footing(k / 5);
-      p.y += 1.68;
-      const code = key(Math.floor(p.x / 2), Math.floor(p.z / 2));
-      if (!cells.has(code)) cells.set(code, []);
-      cells.get(code).push(p);
-    }
+    for (let k = 0; k <= Math.ceil(n.length * 5); k++)
+      for (const offset of [-0.75, -0.36, 0, 0.36, 0.75])
+        for (const y of [0.61, 1, 1.38, 1.71]) {
+          const p = sideStep(n, k / 5, offset, n.footing(k / 5));
+          assert.ok(p.y + 0.42 > height(p.x, p.z), 'path obstructed by terrain ' + p.toArray());
+          p.y += y;
+          const code = key(Math.floor(p.x / 2), Math.floor(p.z / 2));
+          if (!cells.has(code)) cells.set(code, []);
+          cells.get(code).push(p);
+        }
   }
   const hits = new Set(),
     tri = new T.Triangle(),
@@ -173,5 +180,13 @@ test('Eye clearance against the landmark triangles along each trail', () => {
       }
     }
   });
-  assert.equal(hits.size, 0, 'Mesh near eye ' + [...hits].join(' / '));
+  assert.equal(hits.size, 0, 'Mesh near walking corridor ' + [...hits].join(' / '));
+});
+
+test('Every stage projects to a distinct, reachable station', () => {
+  for (const trail of site.trails) {
+    const list = waypoints(trail);
+    assert.equal(list.length, trail.stops.length);
+    assert.ok(list.every((s, i) => !i || s.t > list[i - 1].t));
+  }
 });

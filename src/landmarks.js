@@ -1,3 +1,5 @@
+import { flanks, brush } from './erosion.js';
+import { westTrail } from './westTrail.js';
 import { grove } from './pines.js';
 import * as T from 'three';
 import { workshop, finishes, TAU, sides } from './workshop.js';
@@ -83,7 +85,7 @@ export function buildLandmarks({ scene, random, height }) {
   const obstacles = [],
     walk = [];
   const low = -11,
-    high = 346;
+    high = 870;
   function ribbon(x, y, z, L, dx = 0) {
     const a = 2 * PI * random(),
       s = 0.017 + 0.032 * random(),
@@ -145,9 +147,16 @@ export function buildLandmarks({ scene, random, height }) {
       ribbon(...a, 0.16 + random() * 0.54, (random() - 0.5) * 0.31);
     }
   }
-  const rail = (z, side) => point(z, side * (1.39 + smooth(68, 56, z) * 0.21));
+  // Step spans are in the east-west direction. Compensate for oblique
+  // crossings to keep the clear width perpendicular to the centreline.
+  function halfWidth(z) {
+    const grade = (spine(z + 0.75) - spine(z - 0.75)) / 1.5;
+    return Math.max(z > 346 ? 1.68 : z < 67 ? 1.54 : 1.31, 1.22 * Math.hypot(1, grade));
+  }
+  const rail = (z, side) => point(z, side * (halfWidth(z) + 0.068));
   // The slab edge and chain posts use the same curve as the camera path.
   const runs = [
+    [870, 346, 1320],
     [346, 67, 586],
     [67, 48, 32],
     [48, 36, 25],
@@ -161,7 +170,7 @@ export function buildLandmarks({ scene, random, height }) {
         b = T.MathUtils.lerp(z0, z1, (k + 1) / count);
       const z = (a + b) * 0.5,
         y = pathLevel(z);
-      const width = 1.25 + (z < 67 ? 0.29 : random() * 0.085);
+      const width = halfWidth(z) + (z < 67 ? 0 : random() * 0.035);
       const A = spine(a),
         B = spine(b);
       const epsilon = 0.004;
@@ -202,6 +211,9 @@ export function buildLandmarks({ scene, random, height }) {
     }
   }
   for (const [south, north] of [
+    [870, 841],
+    [794, 561],
+    [538, 346],
     [346, 67],
     [48, 36],
     [18, 1],
@@ -213,8 +225,8 @@ export function buildLandmarks({ scene, random, height }) {
         fence(
           rail(z, side),
           rail(z + (north - south) / N, side),
-          0.59,
-          z < 104 || abs(z - 197) < 8 || z > 335,
+          z > 346 ? 0.135 : 0.59,
+          z < 104 || abs(z - 197) < 8 || (z > 335 && z < 355),
         );
       }
   }
@@ -290,31 +302,49 @@ export function buildLandmarks({ scene, random, height }) {
   obstacles.push([-13, 12, -1.69, 22, 1.38]);
   flush('莲花洞与斧劈石');
   // Weathered two-storey timber gallery over a masonry retaining wall.
-  function roof(x, y, z, w, d, pavilion) {
+  function roof(x, y, z, w, d, pavilion, tileMat = tiles) {
     for (const s of sides) {
       const surf = (u, v) => [
         x + u * w,
         y + 2.18 * (1 - v) ** 1.52 + 0.78 * abs(u) ** 5 * (0.4 + v * 0.6),
         z + s * v * d * (0.98 + 0.02 * u * u),
       ];
-      sheet(tiles, 34, 14, (u, v) => surf(u * 2 - 1, v), 2, 1);
+      sheet(tileMat, 34, 14, (u, v) => surf(u * 2 - 1, v), 2, 1);
+      // Curved eave ends and horizontal overlaps of successive tile courses.
+      if (tileMat !== tiles) {
+        for (let k = 1; k < 13; k++) {
+          const t = k / 13;
+          tube(
+            tileMat,
+            Array.from({ length: 35 }, (_, i) => surf(i / 17 - 1, t)),
+            0.026,
+            5,
+          );
+        }
+      }
       const n = round(w * 10);
+      if (tileMat !== tiles)
+        for (let i = 0; i <= n; i++) {
+          const [a, b, c] = surf((i * 2) / n - 1, 1);
+          oval(tileMat, a, b - 0.027, c + s * 0.118, 0.078, 0.085, 0.046, 0, 7, 4);
+          oval(m.copper, a, b - 0.023, c + s * 0.155, 0.025, 0.025, 0.012, 0, 6, 3);
+        }
       for (let i = 0; i <= n; i++)
         tube(
-          tiles,
+          tileMat,
           Array.from({ length: 9 }, (_, k) => surf((i * 2) / n - 1, k / 8)),
           0.057,
           6,
         );
       tube(
-        tiles,
+        tileMat,
         Array.from({ length: 35 }, (_, i) => surf(i / 17 - 1, 1)),
         0.125,
         8,
       );
       for (const k of sides)
         tube(
-          tiles,
+          tileMat,
           Array.from({ length: 11 }, (_, i) => surf(k, i / 10)),
           0.166,
           9,
@@ -326,7 +356,7 @@ export function buildLandmarks({ scene, random, height }) {
       ]);
     }
     tube(
-      tiles,
+      tileMat,
       [
         [-w + x, y + 2.97, z],
         [x - 0.69 * w, y + 2.45, z],
@@ -338,7 +368,7 @@ export function buildLandmarks({ scene, random, height }) {
       9,
       6,
     );
-    for (const s of sides) oval(tiles, x + s * w, y + 3.05, z, 0.21, 0.31, 0.26);
+    for (const s of sides) oval(tileMat, x + s * w, y + 3.05, z, 0.21, 0.31, 0.26);
   }
   at(11.42, -8.36, 27, 0, () => {
     box(m.base, 0, -3.96, 0, 17.5, 7.8, 9);
@@ -414,6 +444,33 @@ export function buildLandmarks({ scene, random, height }) {
   });
   obstacles.push([-0.8, -14.26, 0.8, -13.62, 2.16]);
   flush('摘星石 · 峰顶碑');
+  const extra = westTrail({ W, m, iron, wood, rock, tiles, roof, boulder, lettering, obstacles, point });
+  const pockets = flanks(W, height);
+  for (const [x, z] of extra.planters)
+    pockets.push([x, pathLevel(816) + 0.26, z, 0.68 + (z % 7) * 0.038]);
+  for (const x of [68, 71, 76, 95, 99, 106]) {
+    const z = 841 + Math.sin(x * 0.888) * 1.9;
+    pockets.push([x, height(x, z), z, 0.88 + 0.34 * Math.cos(x * 1.3)]);
+  }
+  brush(W, height);
+  const scatter = seedRandom(2221);
+  for (let i = 0; i < 100; i++) {
+    const z = 365 + scatter() * 494;
+    if (z > 773 || (z > 424 && z < 475) || (z > 528 && z < 574)) continue;
+    const x = spine(z) + (scatter() > 0.5 ? 1 : -1) * (9.15 + scatter() * 8);
+    pockets.push([x, height(x, z), z, 0.57 + scatter() * 0.55]);
+  }
+  for (let i = 0; i < 38; i++) {
+    const z = 4 + scatter() * 122;
+    const x = spine(z) + (scatter() < 0.45 ? -1 : 1) * (8.9 + scatter() * 8.9);
+    if ((z < 77 && (x > 0 || z > 43 || z < 27)) || z < 8) continue;
+    pockets.push([x, height(x, z), z, 0.44 + scatter() * 0.45]);
+  }
+  for (let i = 0; i < 22; i++) {
+    const x = i < 11 ? 57 : 115,
+      z = 789 + (i % 11) * 5.88;
+    pockets.push([x, height(x, z), z, 0.89 + scatter() * 0.45]);
+  }
   grove(
     W,
     [
@@ -461,7 +518,9 @@ export function buildLandmarks({ scene, random, height }) {
       [6, 286, 0.51],
       [-7, 299, 0.63],
       [10, 317, 0.65],
-    ].map(([d, z, s]) => [spine(z) + d, height(spine(z) + d, z), z, s]),
+    ]
+      .map(([d, z, s]) => [spine(z) + d, height(spine(z) + d, z), z, s])
+      .concat(pockets),
   );
   const views = [
     {
@@ -508,12 +567,54 @@ export function buildLandmarks({ scene, random, height }) {
     },
   ];
   views[1].eye[1] += 2.08;
+  views.splice(1, 0, ...extra.approach);
+  views.splice(views.length - 1, 0, extra.tower);
   function walkwayHeight(x, z) {
+    if (x >= 60 && x <= 112.1 && z > 793 && z < 840) return pathLevel(816);
+
     if (z >= low - 1 && z <= high + 0.4 && abs(x - spine(z)) < 1.66) return pathLevel(z);
     if (z >= 48 && z <= 67 && x >= -9.8 && x <= 17.2) return pathLevel(z);
     if (z >= 18 && z <= 36 && x >= -13.3 && x <= 20.7) return pathLevel(z);
     if (z >= -17 && z < 1 && abs(x) < 7.5) return 0;
     return null;
   }
-  return { views, walk, obstacles, walkwayHeight };
+  const upper = walk.filter((p) => p[2] < 346);
+  const stops = [
+    ['青龙背', point(252)],
+    ['莲花洞', point(64)],
+    ['翠云宫', point(34)],
+    ['斧劈石', point(22)],
+    ['杨公塔', point(-3)],
+    ['西峰极顶', 1],
+  ];
+  const trails = [
+    {
+      name: '索道上站至西峰极顶',
+      viewId: 'station',
+      walk,
+      stops: [
+        ['索道上站', 0],
+        ['镇岳宫', point(838)],
+        ['林间石阶', point(742)],
+        ['歇脚亭', point(556)],
+        ['巨灵足', point(462)],
+        ['山口', point(354)],
+        ...stops,
+      ],
+    },
+    {
+      name: '镇岳宫与玉井',
+      viewId: 'well',
+      walk: extra.court,
+      stops: [
+        ['山门', 0],
+        ['玉井', extra.court[4]],
+        ['主殿', extra.court[7]],
+        ['东廊', extra.court[10]],
+        ['石阶口', 1],
+      ],
+    },
+    { name: '青龙背至西峰极顶', viewId: 'ridge', walk: upper, stops: [['青龙背南端', 0], ...stops] },
+  ];
+  return { views, walk, trails, obstacles, walkwayHeight };
 }

@@ -1,3 +1,6 @@
+import './itinerary.css';
+import { trailMap } from './itinerary.js';
+import { ambience } from './ambience.js';
 // Distance-based profile with an independent distance axis for each trail.
 // The dot follows the actual camera route. No map projection or network service.
 export function trailGuide(trails, select, travel, toggle) {
@@ -37,10 +40,17 @@ export function trailGuide(trails, select, travel, toggle) {
   };
   const paths = panel.querySelectorAll('path'),
     tags = panel.querySelectorAll('span');
-  let yAt;
+  let yAt,
+    meters = 0,
+    region = '';
+  const map = trailMap(panel, travel),
+    sound = ambience();
   return {
     set(index, nav) {
       const trail = trails[index];
+      meters = nav.length;
+      region = trail.name;
+      map.set(trail, nav);
       list.value = index;
       const h = Array.from({ length: 181 }, (_, i) => nav.footing((nav.length * i) / 180).y);
       const lo = Math.min(...h),
@@ -56,6 +66,8 @@ export function trailGuide(trails, select, travel, toggle) {
       panel.hidden = false;
     },
     update(t, y, running) {
+      map.update(t);
+      sound.update(region, t * meters);
       const x = 4 + t * 282;
       cursor.setAttribute('cx', x);
       cursor.setAttribute('cy', yAt(y));
@@ -68,6 +80,7 @@ export function trailGuide(trails, select, travel, toggle) {
       play.setAttribute('aria-pressed', String(running));
     },
     close() {
+      sound.update('', 0);
       panel.hidden = true;
     },
   };

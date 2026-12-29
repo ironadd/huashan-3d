@@ -2,7 +2,7 @@
 
 [进入网页版](https://ironadd.github.io/huashan-3d/)　·　[下载 Blender 工程与 GLB](https://github.com/ironadd/huashan-3d/releases/latest/download/huashan-3d-models.zip)　·　[发行记录](https://github.com/ironadd/huashan-3d/releases)
 
-顺着两道铁索走上青龙背，穿过松树和石刻，沿莲花洞、翠云宫、斧劈石一路登至西峰极顶。
+由西峰索道上站附近出发，进镇岳宫看玉井，穿过松林，过巨灵足后沿两道铁索走上青龙背。再经莲花洞、翠云宫、斧劈石和杨公塔，到达西峰极顶。
 
 [![华山 · 西峰 ｜ Mount Hua 实际模型渲染](docs/preview.jpg)](https://ironadd.github.io/huashan-3d/)
 
@@ -10,19 +10,30 @@
 
 ## 取景点与游览路线
 
-[莲花峰](https://ironadd.github.io/huashan-3d/#west)　·　[青龙背](https://ironadd.github.io/huashan-3d/#ridge)　·　[莲花洞](https://ironadd.github.io/huashan-3d/#lotus)　·　[翠云宫](https://ironadd.github.io/huashan-3d/#palace)　·　[斧劈石](https://ironadd.github.io/huashan-3d/#axe)　·　[西峰极顶](https://ironadd.github.io/huashan-3d/#top)
+[莲花峰](https://ironadd.github.io/huashan-3d/#west) · [西峰索道上站](https://ironadd.github.io/huashan-3d/#station) · [镇岳宫](https://ironadd.github.io/huashan-3d/#zhenyue) · [玉井](https://ironadd.github.io/huashan-3d/#well) · [林间歇脚亭](https://ironadd.github.io/huashan-3d/#shelter) · [巨灵足](https://ironadd.github.io/huashan-3d/#giant) · [青龙背](https://ironadd.github.io/huashan-3d/#ridge) · [莲花洞](https://ironadd.github.io/huashan-3d/#lotus) · [翠云宫](https://ironadd.github.io/huashan-3d/#palace) · [斧劈石](https://ironadd.github.io/huashan-3d/#axe) · [杨公塔](https://ironadd.github.io/huashan-3d/#yang) · [西峰极顶](https://ironadd.github.io/huashan-3d/#top)
 
-西峰登顶线约 408 米。南端沿花岗岩脊缓升，过莲花洞后登石阶，最后到达峰顶题石。 距离按模型里的路径计算，和景区实际里程有差异。
+| 徒步线 | 模型里程 | 途中地标 |
+| --- | ---: | --- |
+| [索道上站至西峰极顶](https://ironadd.github.io/huashan-3d/#station/walk/1/0) | 1,031 米 | 出站后穿镇岳宫石院，经歇脚亭、巨灵足上青龙背，再登顶 |
+| [镇岳宫与玉井](https://ironadd.github.io/huashan-3d/#zhenyue/walk/2/0) | 93 米 | 从山门绕过八角井口，经主殿前方回到上山石阶 |
+| [青龙背至西峰极顶](https://ironadd.github.io/huashan-3d/#ridge/walk/3/0) | 408 米 | 只走上段，沿铁索、莲花洞和翠云宫登顶 |
+
+里程沿模型内的三维步行线计算。不同线路有共用路段，长度不能相加作为实际游程。
 
 - 在支持 WebGL 2 的浏览器里拖动旋转，滚轮或双指缩放。按左右方向键切换机位，按 `H` 隐藏或恢复界面。可复制地址分享当前机位。
 - 「巡游」会依次飞往不同景点，拖动即可中断。可切换日出、晴昼和晚霞，调整云量和积雪。
-- 「徒步」沿预设路线移动，可选「自动前行」，也可拖动高度曲线跳到途中。用 `W` 或 `S` 前后走，`Shift` 加速，拖动环顾，`Esc` 退出。手机可长按方向按钮。
+- 在「徒步」中选线路，再选站点或拖动高程图。展开「路线图」可看方位、当前位置、距离和累计爬升。停下后可复制地址，下次打开能从附近继续走。
+- 按 `W`、`S` 前进后退，`A`、`D` 在路面内左右各横移最多 0.68 米。拖动环顾，`Shift` 加速，`Esc` 退出。手机可长按箭头，也可选「自动前行」。环境音默认关闭，点扬声器可开启风声和脚步声。
 
 ## 地标与参考
 
-山脊的石阶、双侧铁索和红绸沿坡度铺设。近景可看链环、石洞拱门、摩崖题字、翠云宫的两层木构和斧劈石。沿崖布置形态各异的松树。
+山脊的石阶、双侧铁索和红绸沿坡度铺设。近景可看链环、石洞拱门、摩崖题字、翠云宫的两层木构和斧劈石。山壁按竖向节理分块，岩面叠加雨痕、石英颗粒、裂隙和苔斑。松树沿山肩和岩缝生长，灌丛散布于路边。
 
 [![青龙背石阶与铁索，Blender Cycles 渲染](docs/ridge.jpg)](https://ironadd.github.io/huashan-3d/#ridge)
+
+[![镇岳宫山门与石院](docs/zhenyue.jpg)](https://ironadd.github.io/huashan-3d/#zhenyue)
+
+镇岳宫绿瓦、青绿彩枋、八角石井及六棱石塔对照[景区图集](https://www.sohu.com/a/218839610_155446)和[西峰登山实景](https://www.sohu.com/a/319857_100486)。索道出站后的游览顺序参考[西上行程](https://finance.sina.com.cn/roll/2024-09-25/doc-incqknph8238896.shtml)。林间歇脚亭、索道站外观和宫观院落做了简化，索道运行与建筑室内未建模。
 
 山脊走向和建筑外观对照了[西峰沿途实景图集](https://www.sohu.com/a/560895377_428863)和[峰区资料](https://www.peakwiki.org/peak.php?pid=250)。原始高程网格难以呈现狭窄的峰脊，近景对峰顶轮廓、石壁和建筑平台作了手工调整。石刻笔画、建筑布局与路线转折均为近似重建。
 
@@ -32,7 +43,7 @@
 
 ## 下载与编辑
 
-解压发行包，用 Blender 5.3 打开 `huashan-3d.blend`，按数字键盘 0 进入相机视图，按 F12 渲染。贴图已内嵌。也可单独导入 `huashan-3d.glb`，内含 6 个预设相机，约 108.1 万个三角面。GLB 中 +X 朝东、+Y 朝上、−Z 朝北，每单位为一米，原点高程取 2,087 米。
+解压发行包，用 Blender 5.3 打开 `huashan-3d.blend`，按数字键盘 0 进入相机视图，按 F12 渲染。贴图已内嵌。也可单独导入 `huashan-3d.glb`，内含 12 个预设相机，约 268.3 万个三角面。GLB 中 +X 朝东、+Y 朝上、−Z 朝北，每单位为一米，原点高程取 2,087 米。
 
 GLB 包含近景与标准材质。Blender 另配灯光、天空与远景山体。下载模型为静态版本，动态天气、粒子与交互逻辑保留在网页版中。
 
@@ -47,7 +58,7 @@ npm ci
 npm run dev
 ```
 
-`npm test` 检查地形、网格索引、步行净空及横竖屏机位间的路径。`npm run build` 先运行测试，再将可部署的网页写入 `dist/`。
+`npm test` 检查地形、网格索引、站点顺序和 264 条横竖屏机位过渡路径。三条步道每隔约 20 厘米采样，在五档横向偏移和四种高度下检查障碍物三角面。`npm run build` 先运行测试，再将可部署的网页写入 `dist/`。
 
 ```sh
 npm run export

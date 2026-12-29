@@ -34,7 +34,7 @@ function twigs() {
           y + (Y - y) * u,
           X + r * Math.cos(A),
           Y + r * Math.sin(A),
-          0.93 + 1.72 * rng(),
+          0.45 + 1.13 * rng(),
           c,
         );
       }
@@ -91,7 +91,7 @@ export function grove(W, positions) {
           8,
           3,
         );
-        for (let j = 0; j < 11; j++) {
+        for (let j = 0; j < (S < 0.8 ? 7 : 11); j++) {
           const a = j * 2.4 + rng() * 0.38,
             y = 3.21 + j * 0.36,
             x = y < 4.8 ? 0.69 : y < 6.3 ? bend : 1.46;
@@ -122,7 +122,7 @@ export function grove(W, positions) {
               4,
             );
             const scale = 0.49 + rng() * 0.52;
-            for (let i = 0; i < 5; i++) {
+            for (let i = 0; i < (S < 0.8 ? 3 : 5); i++) {
               const col = shades[Math.floor(rng() * shades.length)];
               const a = angle + 1.257 * i,
                 h = 0.45 + 0.68 * rng();

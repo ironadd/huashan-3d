@@ -135,7 +135,7 @@ function expand(mesh) {
       // The GLB keeps the nearest stands of the summit forest.
       mesh.getMatrixAt(i, transform);
       const d = Math.hypot(transform.elements[12], transform.elements[14]);
-      if (!material.map || d > 400 || i % 2) continue;
+      if (!material.map || d > 976 || (d > 500 && i % 2)) continue;
     }
     ids.push(i);
   }
@@ -201,7 +201,8 @@ function spacing(i, j) {
   const x = (i + 0.5) * tile,
     z = (j + 0.5) * tile;
   const radius = Math.max(Math.abs(x), Math.abs(z));
-  if (Math.abs(x) < 200 && z > -96 && z < 384) return 1;
+  if ((Math.abs(x) < 200 && z > -96 && z < 384) || (z >= 384 && z < 925 && Math.abs(x - spine(z)) < 106))
+    return 1;
   return radius < 320 ? 2 : radius < 512 ? 4 : radius < 768 ? 8 : 16;
 }
 

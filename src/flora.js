@@ -128,7 +128,8 @@ export function addFlora(scene, height, hua) {
     matrix.setPosition(x, y, z);
     piles.get(key).items.push([matrix.clone(), color]);
   };
-  const mask = (x, z) => z > -130 && z < 405 && Math.abs(x - spine(z)) < (z < 94 ? 73 : 52);
+  const mask = (x, z) =>
+    z > -130 && z < 928 && Math.abs(x - spine(z)) < (z < 94 ? 42 : z > 778 ? 49 : z > 354 ? 21 : 16);
   // Mountain forests give way to gravelly alpine tundra above the local tree line.
   for (let i = 0; i < (hua ? 44000 : 10800); i++) {
     const a = random() * Math.PI * 2,
@@ -195,6 +196,41 @@ export function addFlora(scene, height, hua) {
         scale * 0.81,
         c,
       );
+  }
+  // Scrub concentrates on discontinuities in the granite and the brow of the
+  // cliff. Tree feet use the same triangular interpolation as the terrain mesh.
+  for (let i = 0; i < 14800; i++) {
+    const z = -28 + random() * 900,
+      dx = (random() > 0.54 ? 1 : -1) * (4.3 + random() ** 1.52 * 49);
+    if (z < 350 && Math.abs(dx) < 6.81) continue;
+    if ((z < 71 && dx > -16 && dx < 24) || (z < 77 && z > 41 && dx > -22 && dx < 36)) continue;
+    if (z > 772 && Math.abs(dx) < 33) continue;
+    if (((z > 530 && z < 568) || (z > 430 && z < 470) || (z > 334 && z < 390)) && Math.abs(dx) < 14)
+      continue;
+    const x = spine(z) + dx,
+      y = levelAt(x, z, height, true);
+    const steep = Math.abs(height(x - 0.76, z) - height(x + 0.76, z));
+    const patch = noise(x / 16, z / 21) * 0.69 + noise(x / 5, z / 6) * 0.35;
+    if (patch < (z > 360 ? -0.41 : -0.16) || steep > 4.5) continue;
+    const size =
+      Math.min(Math.abs(dx) * 0.69, (z > 345 ? 3.1 : 2.45) + random() ** 2 * 6.38) *
+      (0.7 + patch * 0.36);
+    const tint = new T.Color().setHSL(
+      0.202 + random() * 0.079,
+      0.24 + random() * 0.24,
+      0.19 + random() * 0.18,
+      T.SRGBColorSpace,
+    );
+    add(
+      random() < 0.63 ? 1 : 0,
+      x,
+      y - 0.15 * size,
+      z,
+      size,
+      size * (0.8 + random() * 0.42),
+      size,
+      tint,
+    );
   }
   for (const [key, { type, items }] of piles) {
     const mesh = new T.InstancedMesh(shapes[type], materials[type], items.length);

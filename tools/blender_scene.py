@@ -256,6 +256,14 @@ def surface_details(summit):
         if material.node_tree:
             if material.name.startswith('山体 · 岩层'):
                 granite(material)
+            if material.name.startswith(('坡地林木','针叶簇')):
+                # Approximate transmission through a sunlit, layered canopy.
+                tree = material.node_tree
+                shade = next((n for n in tree.nodes if n.type=='BSDF_PRINCIPLED'), None)
+                if shade and shade.inputs['Base Color'].links:
+                    color = shade.inputs['Base Color'].links[0].from_socket
+                    tree.links.new(color,shade.inputs['Emission Color'])
+                    shade.inputs['Emission Strength'].default_value = .245
             haze(material, 500, 6250, (.39,.48,.58,1))
 
 def daylight(scene, summit):
@@ -336,7 +344,7 @@ def render_settings(scene, args, summit):
     cycles.max_bounces = 5
     cycles.diffuse_bounces = 2
     cycles.glossy_bounces = 3
-    cycles.transparent_max_bounces = 12
+    cycles.transparent_max_bounces = 30
     scene.view_settings.view_transform = 'AgX'
     scene.view_settings.look = 'AgX - Medium High Contrast'
     scene.view_settings.exposure = .16 if summit else .29

@@ -9,7 +9,7 @@ function level(i, j, hua) {
     z = (j + 0.5) * tile,
     d = Math.max(Math.abs(x), Math.abs(z));
   if (hua) {
-    if (d < tile) return 1;
+    if (d < tile || (x > 0 && x < 384 && z > 384 && z < 1152)) return 1;
     if (d < 1100) return 8;
   } else {
     if (x > -768 && x < 0 && z < -1920 && z > -3840) return 2;
@@ -81,8 +81,15 @@ function rockMaterial(stone, hua, season, shade, lightMask) {
           ? `
         float d=max(0., p.z-72.);
         float spine=(.53*d+7.*sin(d/23.)+7.*sin(d/51.))*smoothstep(0.,55.,d);
-        float cap=(1.-smoothstep(21.,119.,abs(p.x-spine)))*smoothstep(-325.,-71.,p.y);
+        float cap=(1.-smoothstep(21.,119.,abs(p.x-spine)))*smoothstep(-325.,-71.,p.y)*(1.-smoothstep(325.,395.,p.z));
         bedrock=mix(vec3(.109,.103,.085),vec3(.45,.411,.378),smoothstep(.22,.88,value*.65+.17*bluff.r+.18*field.g));
+        if (p.z>346.) {
+          float u = p.z-346.;
+          float sideRoad=136. + 18.*sin(u/36.)+8.*(1.-cos(u/16.))-.16*u+7.*sin(u/19.);
+          float platform=smoothstep(750.,790.,p.z)*(1.-smoothstep(850.,890.,p.z));
+          spine=mix(sideRoad,85.,platform);
+          cap=max(cap,(1.-smoothstep(2.,7.,abs(p.x-spine)))*(1.-smoothstep(867.,890.,p.z)));
+        }
         vec2 joints=vec2(.69*p.z+.31*p.x+.21*p.y,p.y);
          vec3 cracks=texture2D(uStone,joints*vec2(.024,.0036)).rgb;
          float vein=p.z+.19*(p.x-spine)+3.*(soil.r-.5);
@@ -91,6 +98,8 @@ function rockMaterial(stone, hua, season, shade, lightMask) {
          float stains=smoothstep(.49,.77,streaks.r+.12*groove)*steep;
          bedrock*=mix(.53,1.24,cracks.g)*(1.-.39*groove*steep)*(1.-.57*stains);
          bedrock=mix(bedrock,needles,steep*.53*smoothstep(.60,.81,soil.r+.17*stains));
+         float streak=1.-smoothstep(.0,.08,abs(streaks.r-.48+.13*(grit.r-.5)));
+         bedrock*=1.-.52*steep*streak;
          base=mix(needles,bedrock,max(bare,cap));
         base=mix(base,grass,.26*soil.r*(1.-steep));
       `
