@@ -1,12 +1,17 @@
 # 华山 · 西峰 ｜ Mount Hua
 
-[进入网页版](https://ironadd.github.io/huashan-3d/)　·　[下载 Blender 工程与 GLB](https://github.com/ironadd/huashan-3d/releases/latest/download/huashan-3d-models.zip)　·　[发行记录](https://github.com/ironadd/huashan-3d/releases)
+**[在线游览 · Live tour ↗](https://ironadd.github.io/huashan-3d/)**　·　[模型下载 · Blender + GLB](https://github.com/ironadd/huashan-3d/releases/latest/download/huashan-3d-models.zip)　·　[山河入境 · Explore China in 3D](https://ironadd.github.io/)
 
-由西峰索道上站附近出发，进镇岳宫看玉井，穿过松林，过巨灵足后沿两道铁索走上青龙背。再经莲花洞、翠云宫、斧劈石和杨公塔，到达西峰极顶。
+沿双索走过青龙背，经翠云宫和斧劈石登顶西峰。<br>
+[Look out from West Peak](https://ironadd.github.io/huashan-3d/#west), then return to the cable car station to follow the ascent past pines, rock steps and the twin chains of the Dragon Ridge.
 
 [![华山 · 西峰 ｜ Mount Hua 实际模型渲染](docs/preview.jpg)](https://ironadd.github.io/huashan-3d/)
 
 *预览由 Blender Cycles 渲染。网页版使用 Three.js，实时光照、云层及动态效果与静帧有所不同。*
+
+[发行记录](https://github.com/ironadd/huashan-3d/releases)
+
+由西峰索道上站附近出发，进镇岳宫看玉井，穿过松林，过巨灵足后沿两道铁索走上青龙背。再经莲花洞、翠云宫、斧劈石和杨公塔，到达西峰极顶。
 
 ## 取景点与游览路线
 
@@ -83,3 +88,21 @@ python tools/stone.py
 produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 
 The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.
+
+## 下一站 · Where to next?
+
+<table>
+<tr>
+<td align="center" width="33%"><a href="https://ironadd.github.io/taishan-3d/"><img width="235" src="https://raw.githubusercontent.com/ironadd/ironadd.github.io/main/assets/taishan.webp" alt="泰山 · Mount Tai"><br><strong>泰山</strong><br><sub>Mount Tai</sub></a><br><a href="https://github.com/ironadd/taishan-3d">源码 · Code</a></td>
+<td align="center" width="33%"><a href="https://ironadd.github.io/beiyue-hengshan-3d/"><img width="235" src="https://raw.githubusercontent.com/ironadd/ironadd.github.io/main/assets/beiyue-hengshan.webp" alt="北岳恒山 · Mount Heng, Shanxi"><br><strong>北岳恒山</strong><br><sub>Mount Heng, Shanxi</sub></a><br><a href="https://github.com/ironadd/beiyue-hengshan-3d">源码 · Code</a></td>
+<td align="center" width="33%"><a href="https://ironadd.github.io/tianmenshan-3d/"><img width="235" src="https://raw.githubusercontent.com/ironadd/ironadd.github.io/main/assets/tianmenshan.webp" alt="天门山 · Tianmen Mountain"><br><strong>天门山</strong><br><sub>Tianmen Mountain</sub></a><br><a href="https://github.com/ironadd/tianmenshan-3d">源码 · Code</a></td>
+</tr>
+</table>
+
+**[山河入境 · 数字中国 3D 山河](https://ironadd.github.io/)**　·　[查找游线 · Find a route](https://ironadd.github.io/#routes)　·　[系列索引 · All 35 projects](https://github.com/ironadd/ironadd.github.io)
+
+---
+
+**[访问统计说明 · Privacy](https://ironadd.github.io/privacy.html)**　官方演示页只按日期和项目汇总浏览次数，不设置统计 Cookie。自行部署的副本不会上报。
+
+The official demo counts page views by day and project. No analytics cookies. Self-hosted copies do not report.
